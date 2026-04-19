@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silver Diver - Timeless Vintage Watches</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.product-detail-container {
+max-width: 900px;
+margin: 50px auto;
+padding: 20px;
+display: flex;
+gap: 40px;
+background-color: #ffffff;
+border: 1px solid #d3cbb8;
+}
+
+.product-image {
+flex: 1;
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.product-image img {
+max-width: 100%;
+height: auto;
+max-height: 400px;
+border: 1px solid #eee;
+}
+
+.product-info {
+flex: 1;
+display: flex;
+flex-direction: column;
+justify-content: center;
+}
+
+.product-info h2 {
+margin-top: 0;
+font-weight: normal;
+font-size: 2.2em;
+color: #2b3a2a;
+border-bottom: 2px solid #2b3a2a;
+padding-bottom: 10px;
+display: inline-block;
+}
+
+.product-info p.price {
+font-size: 1.5em;
+font-weight: bold;
+color: #5c4331;
+margin-bottom: 20px;
+}
+
+.product-info p.desc {
+font-size: 1.1em;
+line-height: 1.6;
+margin-bottom: 30px;
+}
+
+.btn {
+background-color: #2b3a2a;
+color: #f7f3eb;
+padding: 15px 30px;
+text-align: center;
+font-size: 1.1em;
+cursor: pointer;
+display: inline-block;
+transition: background-color 0.3s;
+}
+
+.btn:hover {
+background-color: #3b2f2f;
+}
+
+.back-link {
+margin-top: 20px;
+display: inline-block;
+color: #3b2f2f;
+text-decoration: none;
+}
+
+.back-link:hover {
+text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+.product-detail-container {
+flex-direction: column;
+}
+}
+</style>
+</head>
+
+<body>
+<div id="header">
+<h1>Timeless Vintage Watches</h1>
+<div id="nav">
+<ul>
+<li><a href="index.html#home">Home</a></li>
+<li><a href="index.html#collection">Collection</a></li>
+<li><a href="index.html#about">About</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+<li><a href="checkout.html" style="cursor: pointer;">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+</ul>
+</div>
+</div>
+    
+<div class="product-detail-container">
+<div class="product-image">
+<img src="https://www.therevolverclub.com/cdn/shop/files/3_jpg_7728811e-1e73-4494-a08f-6887e9cacc37.webp?v=1769706386&width=1600" alt="Silver Diver">
+</div>
+<div class="product-info">
+<h2>Silver Diver</h2>
+<p class="price">₹52000.00</p>
+<p class="desc">Designed for the deep and stylish on the surface. The Silver Diver features water resistance, a rotating bezel, and a striking stainless steel finish.</p>
+<button class="btn">Add to Cart</button>
+<a href="index.html#collection" class="back-link">&larr; Back to Collection</a>
+</div>
+</div>
+
+<div id="footer">
+<p></p>
+</div>
+<script>
+    document.querySelector('.btn').addEventListener('click', function(e) {
+e.preventDefault();
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let name = document.querySelector('.product-info h2').innerText;
+let price = document.querySelector('.product-info .price').innerText;
+cart.push({ name: name, price: price });
+localStorage.setItem('cart', JSON.stringify(cart));
+        
+let originalText = this.innerText;
+this.innerText = "Added!";
+this.style.backgroundColor = "#5c4331";
+setTimeout(() => {
+this.innerText = originalText;
+this.style.backgroundColor = "#2b3a2a";
+}, 1500);
+        
+let countEl = document.getElementById('cart-count');
+if (countEl) countEl.innerText = cart.length;
+});
+    
+window.onload = function() {
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let countEl = document.getElementById('cart-count');
+if (countEl) countEl.innerText = cart.length;
+}
+</script>
+</body>
+</html>

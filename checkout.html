@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Timeless Vintage Watches</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.checkout-container {
+max-width: 800px;
+margin: 50px auto;
+padding: 20px;
+background-color: #ffffff;
+border: 1px solid #d3cbb8;
+}
+
+.checkout-container h2 {
+margin-top: 0;
+font-weight: normal;
+color: #2b3a2a;
+border-bottom: 2px solid #2b3a2a;
+padding-bottom: 10px;
+}
+
+.cart-items {
+list-style: none;
+padding: 0;
+margin-bottom: 20px;
+}
+
+.cart-items li {
+padding: 15px 0;
+border-bottom: 1px dashed #eee;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.item-name {
+flex: 1;
+font-size: 1.1em;
+}
+
+.item-price {
+font-weight: bold;
+color: #5c4331;
+margin-left: 20px;
+}
+
+.remove-btn {
+background: none;
+border: none;
+color: red;
+cursor: pointer;
+font-size: 1.2em;
+margin-left: 15px;
+padding: 0 5px;
+}
+
+.cart-total {
+font-weight: bold;
+font-size: 1.5em;
+text-align: right;
+border-top: 2px solid #eee;
+padding-top: 15px;
+margin-bottom: 30px;
+}
+
+.checkout-form {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+.checkout-form label {
+font-weight: bold;
+color: #2b3a2a;
+}
+
+.checkout-form input, .checkout-form textarea {
+padding: 10px;
+border: 1px solid #ccc;
+font-family: inherit;
+font-size: 1em;
+}
+
+.btn-checkout {
+background-color: #2b3a2a;
+color: #f7f3eb;
+border: none;
+padding: 15px;
+cursor: pointer;
+font-size: 1.2em;
+margin-top: 20px;
+}
+
+.btn-checkout:hover {
+background-color: #3b2f2f;
+}
+
+.empty-cart-msg {
+text-align: center;
+padding: 40px;
+font-size: 1.2em;
+color: #888;
+}
+
+.back-link {
+display: inline-block;
+margin-top: 20px;
+color: #3b2f2f;
+text-decoration: none;
+}
+
+.back-link:hover {
+text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+<div id="header">
+<h1>Timeless Vintage Watches</h1>
+<div id="nav">
+<ul>
+<li><a href="index.html#home">Home</a></li>
+<li><a href="index.html#collection">Collection</a></li>
+<li><a href="index.html#about">About</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+<li><a href="checkout.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+</ul>
+</div>
+</div>
+
+<div class="checkout-container">
+<h2>Checkout</h2>
+<div id="cart-content">
+</div>
+</div>
+
+<div id="footer">
+<p></p>
+</div>
+
+<script>
+function updateCartCount() {
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+document.getElementById('cart-count').innerText = cart.length;
+}
+
+function renderCheckoutCart() {
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let contentDiv = document.getElementById('cart-content');
+contentDiv.innerHTML = '';
+
+if (cart.length === 0) {
+contentDiv.innerHTML = `
+<div class="empty-cart-msg">Your cart is empty.</div>
+<a href="index.html#collection" class="back-link">&larr; Back to Collection</a>
+`;
+return;
+}
+
+let ul = document.createElement('ul');
+ul.className = 'cart-items';
+let total = 0;
+
+cart.forEach((item, index) => {
+let li = document.createElement('li');
+            
+let nameSpan = document.createElement('span');
+nameSpan.innerText = item.name;
+nameSpan.className = 'item-name';
+            
+let priceSpan = document.createElement('span');
+priceSpan.innerText = item.price;
+priceSpan.className = 'item-price';
+            
+let removeBtn = document.createElement('button');
+removeBtn.innerText = "×";
+removeBtn.className = 'remove-btn';
+removeBtn.onclick = function() {
+cart.splice(index, 1);
+localStorage.setItem('cart', JSON.stringify(cart));
+renderCheckoutCart();
+updateCartCount();
+};
+            
+li.appendChild(nameSpan);
+li.appendChild(priceSpan);
+li.appendChild(removeBtn);
+ul.appendChild(li);
+            
+let priceNum = parseFloat(item.price.replace(/[^\d.]/g, ''));
+if (!isNaN(priceNum)) {
+total += priceNum;
+}
+});
+
+contentDiv.appendChild(ul);
+
+let totalDiv = document.createElement('div');
+totalDiv.className = 'cart-total';
+totalDiv.innerText = 'Total: ₹' + total.toFixed(2);
+contentDiv.appendChild(totalDiv);
+
+let formHtml = `
+<h3>Shipping Details</h3>
+<form class="checkout-form" onsubmit="placeOrder(event)">
+<label>Full Name</label>
+<input type="text" required>
+<label>Address</label>
+<textarea required rows="3"></textarea>
+<label>Payment Method</label>
+<input type="text" value="Credit/Debit Card/COD" disabled>
+<button type="submit" class="btn-checkout">Place Order</button>
+</form>
+`;
+contentDiv.insertAdjacentHTML('beforeend', formHtml);
+}
+
+function placeOrder(event) {
+event.preventDefault();
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+if (cart.length === 0) return;
+        
+alert("Thank you for your purchase! Your order has been placed.");
+localStorage.removeItem('cart');
+renderCheckoutCart();
+updateCartCount();
+}
+
+window.onload = function() {
+updateCartCount();
+renderCheckoutCart();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Timeless Vintage Watches</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="header">
+        <h1>Timeless Vintage Watches</h1>
+        <div id="nav">
+            <ul>
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#collection">Collection</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="checkout.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="login-container">
+        <h2>Login</h2>
+        <form class="login-form" id="loginForm">
+            <label for="email">Email Address</label>
+            <input type="text" id="email" name="email">
+            <span id="emailError"
+                style="color: #d9534f; font-size: 0.85em; margin-top: -15px; margin-bottom: 15px; display: none;"></span>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password">
+            <span id="passwordError"
+                style="color: #d9534f; font-size: 0.85em; margin-top: -15px; margin-bottom: 15px; display: none;"></span>
+
+            <button type="submit" class="login-btn">Log In</button>
+        </form>
+
+    </div>
+
+    <div id="footer">
+        <p></p>
+    </div>
+
+    <script>
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        window.onload = function () {
+            updateCartCount();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent default submission behavior
+
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            let isValid = true;
+
+            // Reset errors
+            emailError.style.display = 'none';
+            passwordError.style.display = 'none';
+            emailInput.style.borderColor = '#ccc';
+            passwordInput.style.borderColor = '#ccc';
+
+            // Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                emailError.textContent = 'Email address is required.';
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = '#d9534f';
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                emailError.textContent = 'Please enter a valid email address.';
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = '#d9534f';
+                isValid = false;
+            }
+
+            // Password validation
+            if (password === '') {
+                passwordError.textContent = 'Password is required.';
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = '#d9534f';
+                isValid = false;
+            } else if (password.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters.';
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = '#d9534f';
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('Login successful! Redirecting to home...');
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

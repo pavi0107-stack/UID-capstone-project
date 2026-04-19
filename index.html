@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeless Vintage Watches</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="header">
+<h1>Timeless Vintage Watches</h1>
+<div id="nav">
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#collection">Collection</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><a href="login.html">Login</a></li>
+<li><a href="checkout.html">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+</ul>
+</div>
+</div>
+
+<div id="home" class="hero">
+<h2>"Classic Timepieces That Never Go Out of Style"</h2>
+</div>
+
+<div id="collection" class="products">
+<h2>Our Collection</h2>
+<div class="product-grid">
+           
+<div class="product-card">
+<a href="diplomat.html" style="text-decoration: none; color: inherit;">
+<img src="https://i.ebayimg.com/images/g/P9oAAeSw7tJprL~9/s-l300.jpg" alt="Vintage Watch 1">
+<h3>The Diplomat</h3>
+<p>₹33000.00</p>
+<span style="display: inline-block; margin-top: 10px; padding: 5px 15px; background-color: #2b3a2a; color: #f7f3eb; font-size: 0.9em; border-radius: 3px;">View Details</span>
+</a>
+</div>
+            
+<div class="product-card">
+<a href="aviator.html" style="text-decoration: none; color: inherit;">
+<img src="https://i.etsystatic.com/15777758/r/il/44e4b0/5825186983/il_570xN.5825186983_87zb.jpg" alt="Vintage Watch 2">
+<h3>The Aviator</h3>
+<p>₹40000.00</p>
+<span style="display: inline-block; margin-top: 10px; padding: 5px 15px; background-color: #2b3a2a; color: #f7f3eb; font-size: 0.9em; border-radius: 3px;">View Details</span>
+</a>
+</div>
+            
+<div class="product-card">
+<a href="classic-gold.html" style="text-decoration: none; color: inherit;">
+<img src="https://rukminim2.flixcart.com/image/480/640/xif0q/watch/x/p/0/1-premium-classic-vintage-partywear-wedding-stylish-good-looks-original-imahfqtwmkzaskep.jpeg?q=90" alt="Vintage Watch 3">
+<h3>Classic Gold</h3>
+<p>₹85000.00</p>
+<span style="display: inline-block; margin-top: 10px; padding: 5px 15px; background-color: #2b3a2a; color: #f7f3eb; font-size: 0.9em; border-radius: 3px;">View Details</span>
+</a>
+</div>
+            
+<div class="product-card">
+<a href="silver-diver.html" style="text-decoration: none; color: inherit;">
+<img src="https://www.therevolverclub.com/cdn/shop/files/3_jpg_7728811e-1e73-4494-a08f-6887e9cacc37.webp?v=1769706386&width=1600" alt="Vintage Watch 4">
+<h3>Silver Diver</h3>
+<p>₹52000.00</p>
+<span style="display: inline-block; margin-top: 10px; padding: 5px 15px; background-color: #2b3a2a; color: #f7f3eb; font-size: 0.9em; border-radius: 3px;">View Details</span>
+</a>
+</div>
+            
+</div>
+</div>
+
+<div id="about" class="about">
+<h2>About Us</h2>
+<p>Since 1985, Timeless Vintage Watches has been dedicated to restoring and preserving classic timepieces. We believe that a truly great watch carries history within its gears and character upon its face. Each piece in our collection is carefully inspected and serviced to ensure it will continue ticking for generations to come.</p>
+</div>
+
+<div id="contact" class="contact">
+<h2>Contact Us</h2>
+<p>Email: info@timelessvintagewatches.example.com</p>
+<p>Phone:+91 9876543210</p>
+</div>
+
+<div id="footer">
+<p></p>
+</div>
+
+<script>
+function updateCartCount() {
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+document.getElementById('cart-count').innerText = cart.length;
+}
+
+window.onload = function() {
+updateCartCount();
+}
+</script>
+</body>
+</html>
